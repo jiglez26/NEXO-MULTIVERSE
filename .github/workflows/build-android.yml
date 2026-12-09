@@ -1,0 +1,44 @@
+name: Build IKEMEN GO for Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexo-android-build
+  cancel-in-progress: true
+
+jobs:
+  build-android:
+    name: Build Android ARM64 APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out NEXO MULTIVERSE
+        uses: actions/checkout@v4
+
+      - name: Check out official IKEMEN GO engine
+        uses: actions/checkout@v4
+        with:
+          repository: ikemen-engine/Ikemen-GO
+          ref: develop
+          path: engine
+
+      - name: Build Android APK with official build script
+        working-directory: engine
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x build/build_android.sh
+          ./build/build_android.sh
+          test -s bin/ikemen-go.apk
+
+      - name: Publish APK as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NEXO-MULTIVERSE-IKEMEN-GO-Android-ARM64
+          path: engine/bin/ikemen-go.apk
+          if-no-files-found: error
+          retention-days: 14
