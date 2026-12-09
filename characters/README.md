@@ -1,12 +1,12 @@
-# Personajes
+# Personajes de NEXO MULTIVERSE
 
-Cada personaje debe ir en su propia carpeta, con su archivo `.def` y los recursos que este referencie.
+Los dos primeros espacios del plantel quedan reservados para:
 
-## Validación antes de integrar
-- Confirmar que el personaje funciona con la versión objetivo de IKEMEN GO.
-- Revisar rutas y nombres de archivos.
-- Probar animaciones, comandos, estados, sonidos y paletas.
-- Verificar que la licencia permita el uso y la redistribución dentro del proyecto.
-- Registrar autor, fuente, licencia y modificaciones.
+1. **Goku** — slot 001
+2. **Mario** — slot 002
 
-No subir personajes comerciales o de terceros sin permiso de redistribución. El roster de 100 espacios es una meta de planificación, no contenido instalado.
+## Estado
+
+Estos personajes están seleccionados para el proyecto, pero todavía no son jugables. Para integrarlos se necesitan carpetas completas compatibles con IKEMEN GO (por ejemplo, archivos DEF, SFF, AIR, CNS, CMD y, cuando corresponda, SND), además de verificar que la licencia permita su uso y redistribución.
+
+Coloca cada personaje, una vez revisado, en una carpeta propia dentro de `chars/` y registra su identificador en `data/select.def`. No se incluyen sprites ni recursos de terceros en este repositorio por ahora.
